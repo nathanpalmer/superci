@@ -34,7 +34,7 @@ jobs:
   # Everything built once: the programs the binary carries (kept between runs while their sources stay) and the tests,
   # compiled into one archive the test jobs run from without compiling again.
   build:
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: 45
     # What the program carries, built for the tests with quicker settings (a release ships with LTO and one codegen
     # unit, for small programs; the tests do not care how small).
@@ -91,7 +91,7 @@ jobs:
   # crates as crates.io would get them, the installer.
   release-checks:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: 30
     env:
       CARGO_PROFILE_RELEASE_LTO: "false"
@@ -126,7 +126,7 @@ jobs:
   # compiled into the tests are where they were). Each sweep's scenario runs once here.
   test:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -159,7 +159,7 @@ jobs:
   # take longer than all the others together, so its faults are shared out, not the sweeps).
   sweeps:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -190,7 +190,7 @@ jobs:
   # superci-layers against containerd's own conformance suites for snapshotters and content stores (as root: the
   # snapshotter suite mounts overlays), directly and through containerd's metadata layer.
   layers:
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
@@ -217,7 +217,7 @@ jobs:
   # Docker with superci-layers against Docker as it comes, on the machines' versions and the newest: the same work
   # both ways, the same results (crates/layers/e2e/docker.sh).
   layers-docker:
-    runs-on: ubuntu-latest
+    runs-on: superci
     timeout-minutes: 30
     strategy:
       fail-fast: true
