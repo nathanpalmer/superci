@@ -35,7 +35,7 @@ jobs:
   # The programs built (or kept from before); for the browser suite or every end-to-end suite, the tests listed and
   # dealt into eight shards.
   prepare:
-    runs-on: superci
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     outputs:
       shards: ${{ steps.deal.outputs.shards }}
@@ -115,7 +115,7 @@ jobs:
   shard:
     needs: prepare
     if: inputs.tests != 'all'
-    runs-on: superci
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -165,7 +165,7 @@ jobs:
   all:
     needs: prepare
     if: inputs.tests == 'all'
-    runs-on: superci
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -244,7 +244,7 @@ jobs:
     needs: [shard, all]
     # (Also when a shard was cut off at its time limit: the others' runs, merged, still say what they reach.)
     if: ${{ always() && (needs.shard.result != 'skipped' || needs.all.result != 'skipped') }}
-    runs-on: superci
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6

@@ -28,7 +28,7 @@ jobs:
   trust:
     # Before the long build: npm is asked whether it trusts this workflow for each package (the exchange a publish
     # starts with). What it answers is said; the short-lived token it gives is thrown away.
-    runs-on: superci
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: read
@@ -155,7 +155,7 @@ jobs:
   publish:
     needs: [build, windows]
     if: ${{ !inputs.dry_run }}
-    runs-on: superci
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
       contents: write
@@ -190,7 +190,7 @@ jobs:
     # supercorp-ai/superci, publish.yml), so there is no token to keep. After npm: a failure here leaves npm's release whole, and running
     # the failed job again finishes it.
     needs: publish
-    runs-on: superci
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
@@ -214,7 +214,7 @@ jobs:
     # to supercorp-ai/homebrew-tap; this workflow's own token reaches only this repository). Without it this job
     # fails and says so: a tap left a release behind would install the old program without a word.
     needs: publish
-    runs-on: superci
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
@@ -251,7 +251,7 @@ jobs:
   installer:
     # `curl -fsSL https://superci.dev/install.sh | sh`: the installer as this commit has it installs this release.
     needs: publish
-    runs-on: superci
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
